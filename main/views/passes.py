@@ -185,7 +185,11 @@ def view_ticket(request, pk):
                     "current": ticket_obj.photos.get("second"),
                 }
 
-    if request.method == "POST":
+    can_edit = not ticket_obj.account or (
+            request.user.is_authenticated and ticket_obj.account == request.user.account
+    )
+
+    if request.method == "POST" and can_edit:
         if "photo-upload" in request.POST:
             pi = request.POST["photo-upload"]
             if pi in photo_upload_forms:
