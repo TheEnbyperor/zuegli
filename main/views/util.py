@@ -14,6 +14,11 @@ def apple_app_site_association(request):
         return HttpResponse(f.read(), content_type="application/json")
 
 
+def assetlinks(request):
+    with storages["staticfiles"].open("main/assetlinks.json") as f:
+        return HttpResponse(f.read(), content_type="application/json")
+
+
 def manifest(request):
     return HttpResponse(json.dumps({
         "id": "zuegli",

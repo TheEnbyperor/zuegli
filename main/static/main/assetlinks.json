@@ -1,0 +1,12 @@
+[{
+  "relation": [
+    "delegate_permission/common.handle_all_urls"
+  ],
+  "target" : {
+    "namespace": "android_app",
+    "package_name": "dev.schlaubi.zuegli.android",
+    "sha256_cert_fingerprints": [
+      "6E:FA:77:C2:AC:D3:4A:C0:D9:BF:56:BD:BD:9D:2A:3B:07:AF:B2:D5:53:2E:FD:5A:A7:CB:49:57:5E:43:FB:10"
+    ]
+  }
+}]

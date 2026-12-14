@@ -70,5 +70,6 @@ urlpatterns = [
     path('robots.txt', views.util.robots, name='robots'),
     path('manifest.json', views.util.manifest, name='manifest'),
     path('.well-known/apple-app-site-association', views.util.apple_app_site_association, name='apple-app-site-association'),
+    path('.well-known/assetlinks.json', views.util.assetlinks, name='assetlinks'),
     path('impressum', views.impressum, name='impressum'),
 ]

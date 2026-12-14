@@ -109,3 +109,48 @@ spec:
                 name: "dummy"
                 port:
                   number: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vdv-pkpass-nfc-well-known
+  namespace: q-personal
+  annotations:
+    nginx.ingress.kubernetes.io/upstream-vhost: "xn--zgli-0ra.app"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: nfc.xn--zgli-0ra.app
+      http:
+        paths:
+          - pathType: Exact
+            path: /.well-known/assetlinks.json
+            backend:
+              service:
+                name: vdv-pkpass-django
+                port:
+                  number: 8000
+          - pathType: Exact
+            path: /.well-known/apple-app-site-association
+            backend:
+              service:
+                name: vdv-pkpass-django
+                port:
+                  number: 8000
+    - host: vdv-pkpass-nfc.magicalcodewit.ch
+      http:
+        paths:
+          - pathType: Exact
+            path: /.well-known/assetlinks.json
+            backend:
+              service:
+                name: vdv-pkpass-django
+                port:
+                  number: 8000
+          - pathType: Exact
+            path: /.well-known/apple-app-site-association
+            backend:
+              service:
+                name: vdv-pkpass-django
+                port:
+                  number: 8000
